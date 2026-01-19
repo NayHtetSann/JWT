@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="sh_letter_tree" model="ir.ui.view">
+        <field name="name">sh.letter.tree</field>
+        <field name="model">sh.letter</field>
+        <field name="inherit_id" ref="sh_certificate.sh_letter_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="js_class">letter_list_redirect</attribute>
+            </xpath>
+            <xpath expr="//field[@name='lang']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='sh_partner_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='operating_unit_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="sh_letter_form_inherited" model="ir.ui.view">
+        <field name="name">sh.letter.form.inherited</field>
+        <field name="model">sh.letter</field>
+        <field name="inherit_id" ref="sh_certificate.sh_letter_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='formatted_status']" position="after">
+                <field name="is_general" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sh_letter_filter" model="ir.ui.view">
+        <field name="name">Letter Search Inherited</field>
+        <field name="model">sh.letter</field>
+        <field name="inherit_id" ref="sh_certificate.sh_letter_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="is_general"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sh_certificate.sh_letter_menu_action" model="ir.actions.act_window">
+        <field name="name">Letter</field>
+        <field name="res_model">sh.letter</field>
+        <field name="view_mode">tree</field>
+        <field name="search_view_id" ref="sh_certificate.sh_letter_filter"/>
+        <field name="context">{'order': 'create_date desc'}</field>
+        <field name="domain">[('sh_layout_selection', '=', 'letter'), ('is_general', '=', False)]</field>
+    </record>
+
+    <record id="sh_general_letter_menu_action" model="ir.actions.act_window">
+        <field name="name">General Letter</field>
+        <field name="res_model">sh.letter</field>
+        <field name="view_mode">tree</field>
+        <field name="search_view_id" ref="sh_letter_filter"/>
+        <field name="context">{'order': 'create_date desc', 'default_is_general': True}</field>
+        <field name="domain">[('sh_layout_selection', '=', 'letter'), ('is_general', '=', True)]</field>
+    </record>
+
+    <menuitem id="sh_general_letter_menu" parent="sh_certificate.sh_letter_menuitem_root" sequence="1"
+              action="sh_general_letter_menu_action" name="General Letter"/>
+
+    <!-- project view -->
+    <record id="elrace_project_letter_form" model="ir.ui.view">
+        <field name="name">project.project.form.letter.inherited</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="x_spreadsheet.elrace_project_new22_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[@name='invoice_project']" position="after">
+                <page string="Letters" name="sh_letter">
+                    <field name="letter_ids" options="{'no_open': True}" readonly="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- res partner -->
+<!--    <record id="view_partner_form_inherit" model="ir.ui.view">-->
+<!--        <field name="name">letter.partner.form.inherited</field>-->
+<!--        <field name="model">res.partner</field>-->
+<!--        <field name="inherit_id" ref="elrace_partner_views.view_partner_form_inherit"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//field[@name='account_sequence']" position="after">-->
+<!--                <field name="x_short_code"/>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+
+    <!-- letter request -->
+    <record model="ir.ui.view" id="sh_certificate.form_custom_letter_request_type">
+        <field name="name">letter.requests.form</field>
+        <field name="model">letter.request</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <script>
+                    $(document).ready(function(){
+                    $('.modal-dialog').css({'max-width': '1400px'});
+                    $('.modal-content').css({'max-height': '100%'});
+                    $('.o_cp_buttons').css({'display': 'none'});
+                    });
+                    $(document).on('click', '.o_kanban_record', function () {
+                    $('.o_kanban_record').removeClass('selected');
+                    $(this).addClass('selected');
+                    selectedPartnerId = $(this).data('partner-id');
+                    });
+                    $(document).ready(function() {
+                    console.log("Document is ready");
+
+                    // Bind the input event to the search bar
+                    $('.o_kanban_search_input').on('input', function () {
+                    var query = $(this).val().toLowerCase(); // Get the query and convert it to lowercase
+                    // Iterate over each Kanban record and show/hide based on the search query
+                    $('.o_kanban_record').each(function () {
+                    var partnerName = $(this).find('.o_kanban_title').text().toLowerCase(); // Get the partner's name
+                    // If partner name includes the search query, show the record; otherwise, hide it
+                    if (partnerName.includes(query)) {
+                    $(this).show(); // Show record if the name matches the query
+                    } else {
+                    $(this).hide(); // Hide record if the name doesn't match the query
+                    }
+                    });
+                    });
+                    });
+                </script>
+                <group>
+                    <field name="partner_ids" nolabel="1" options="{'no_create': True, 'no_open':True}"
+                           context="{'kanban_view_ref': 'sh_certificate.view_partner_selection_kanban'}" mode="kanban"/>
+                </group>
+                <footer>
+                    <button name="create_letter" type="object" string="Start Letter" class="btn btn-success"/>
+                    <button string="Cancel" special="cancel" class="btn btn-danger"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

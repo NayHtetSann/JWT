@@ -1,0 +1,12 @@
+<templates>
+    <t t-extend="ListView.buttons">
+        <t t-jquery="button.o_list_button_add" t-operation="after">
+            <button
+                type="button"
+                t-if="widget and widget.modelName and widget.modelName == 'sh.letter'"
+                class="create_letter_request_from_template btn btn-primary"
+            >Create
+            </button>
+        </t>
+    </t>
+</templates>

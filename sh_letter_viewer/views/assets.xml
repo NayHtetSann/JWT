@@ -1,0 +1,10 @@
+<odoo>
+    <template id="assets_backend" inherit_id="web.assets_backend" name="my assets">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/sh_letter_viewer/static/src/js/letter_request.js"></script>
+            <script type="text/javascript" src="/sh_letter_viewer/static/src/js/sh_letter_viewer.js"></script>
+            <script type="text/javascript" src="/sh_letter_viewer/static/src/js/list_view_redirect.js"></script>
+            <link rel="stylesheet" href="/sh_letter_viewer/static/src/css/letter.css"/>
+        </xpath>
+    </template>
+</odoo>

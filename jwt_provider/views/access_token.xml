@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- jwt_provider.access_token tree view -->
+    <record id="model_name_view_tree" model="ir.ui.view">
+        <field name="name">jwt_provider.access_token.view.tree</field>
+        <field name="model">jwt_provider.access_token</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="user_id" />
+                <field name="is_expired" string="Expired" />
+                <field name="create_date" string="Issued At" />
+                <field name="expires" string="Expires At" />
+                <field name="token" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- jwt_provider.access_token search view -->
+    <record id="access_token_view_search" model="ir.ui.view">
+        <field name="name">jwt_provider.access_token.view.search</field>
+        <field name="model">jwt_provider.access_token</field>
+        <field name="arch" type="xml">
+            <search string="Search Description">
+                <field name="token" />
+                <filter name="group_by_user" string="Group By User" context="{'group_by':'user_id'}"/>                
+                <filter name="active" string="Active" domain="[
+                    ('expires', '>', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
+                ]"/> 
+                <filter name="expired" string="Expired" domain="[
+                    ('expires', '&lt;', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
+                ]"/>                
+            </search>
+        </field>
+    </record>
+
+    <!-- jwt_provider.access_token action window -->
+    <record id="jwt_provider_access_token_action" model="ir.actions.act_window">
+        <field name="name">API Access Tokens</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">jwt_provider.access_token</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'search_default_group_by_user': 1}</field>
+        <field name="search_view_id" ref="access_token_view_search"/>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                <!-- Add Text Here -->
+            </p><p>
+                <!-- More details about what a user can do with this object will be OK --> 
+            </p>
+        </field>
+    </record>
+    <!-- This Menu Item must have a parent and an action -->
+    <menuitem id="access_token_menu_act" name="Access Token" parent="base.menu_custom" action="jwt_provider_access_token_action" sequence="40" groups="base.group_no_one"/>
+</odoo>

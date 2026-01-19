@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="res_config_settings_view_form" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit</field>
+            <field name="model">res.config.settings</field>
+            <field name="priority" eval="99"/>
+            <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[hasclass('settings')]" position="inside">
+                    <div class="app_settings_block" data-string="Api" string="API" data-key="jwt_provider">
+                        <h2>Rest API Settings</h2>
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane"/>
+                                <div class="o_setting_right_pane">
+                                    <label string="Access Token Life" for="expires_in"/>
+                                    <div class="text-muted">
+                                        <b>Access token expiration date in Day.</b>
+                                    </div>
+                                    <field name="expires_in"/>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label string="JWT Key" for="jwt_secret_key"/>
+                                    <div class="text-muted">
+                                        <b></b>
+                                    </div>
+                                    <field name="jwt_secret_key"/><br/>
+                                    <label string="JWT Algorithm" for="jwt_algorithm"/>
+                                    <div class="text-muted">
+                                        <b></b>
+                                    </div>
+                                    <field name="jwt_algorithm"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
