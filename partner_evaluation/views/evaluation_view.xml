@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="evaluation_question_form" model="ir.ui.view">
+            <field name="name">evaluation.question.form</field>
+            <field name="model">evaluation.question</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" string="Title"/>
+                                <field name="point" />
+                            </group>
+                            <group>
+                                <field name="sequence" />
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    <record id="evaluation_question_list" model="ir.ui.view">
+        <field name="name">evaluation.question.list</field>
+        <field name="model">evaluation.question</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name" string="Title"/>
+                <field name="point" />
+            </list>
+        </field>
+    </record>
+
+     <record id="evaluation_question_search" model="ir.ui.view">
+        <field name="name">Evaluation.Question.Search</field>
+        <field name="model">evaluation.question</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Title" />
+            </search>
+        </field>
+     </record>
+
+    <record id="action_evaluation_question" model="ir.actions.act_window">
+        <field name="name">Question</field>
+        <field name="res_model">evaluation.question</field>
+        <field name="path">evaluation-question</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_evaluation_config" name="Evaluation" parent="sale.menu_sale_config" sequence="10" />
+    <menuitem id="menu_evaluation_question" name="Question" action="action_evaluation_question" parent="menu_evaluation_config" sequence="10" />
+
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_membership_plan,membership.plan,model_membership_plan,,1,1,1,1
+access_membership_plan_line,membership.plan.line,model_membership_line,,1,1,1,1
+access_membership_type,membership.type,model_membership_type,,1,1,1,1

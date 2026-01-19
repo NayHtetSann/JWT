@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="res_partner_view" model="ir.ui.view">
+            <field name="name">res.partner.inherited</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='internal_notes']" position="before">
+                    <page name="evaluation" string="Evaluation">
+                        <button name="generate_question" string="Generate Question" type="object" class="oe_highlight" invisible="evaluation_line_ids"/>
+                        <field name="evaluation_line_ids">
+                            <list editable="bottom">
+                                <field name="question_id" />
+                                <field name="check" string="Ans Yes/No" required="1"/>
+                            </list>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
